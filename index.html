@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast - Glassmorphic 3-Day Weather Forecast</title>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Get a beautiful, responsive 3-day weather forecast with detailed metrics, dynamic weather-adaptive layouts, and instant geocoding search using SkyCast.">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Lucide Icons Library for elegant SVGs -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="theme-clear">
+    <div class="app-container">
+        
+        <!-- Header & Top Controls -->
+        <header>
+            <div class="brand-section">
+                <div class="brand-logo" aria-hidden="true">
+                    <i data-lucide="cloud-sun"></i>
+                </div>
+                <h1 class="brand-title">SkyCast</h1>
+            </div>
+            
+            <div class="controls-section">
+                <!-- Geocoding Search Form -->
+                <form class="search-form" id="search-form" autocomplete="off" onsubmit="event.preventDefault();">
+                    <div class="search-input-wrapper">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            class="search-input" 
+                            placeholder="Search for a city..." 
+                            aria-label="Search city name"
+                        >
+                        <!-- Autocomplete Suggestions -->
+                        <ul id="suggestions" class="suggestions-list" role="listbox" aria-label="City suggestions"></ul>
+                    </div>
+                    <button type="submit" class="btn btn-search" id="search-button" aria-label="Search">
+                        Search
+                    </button>
+                    <button type="button" class="btn btn-geo" id="geo-button" title="Use current location" aria-label="Use current location">
+                        <i data-lucide="map-pin"></i>
+                    </button>
+                </form>
+                
+                <!-- Unit Switcher Slider (°C / °F) -->
+                <div class="unit-toggle" id="unit-toggle" role="button" aria-label="Toggle Temperature Units" tabindex="0">
+                    <div class="unit-slider"></div>
+                    <button class="unit-btn active" id="unit-c" tabindex="-1">°C</button>
+                    <button class="unit-btn" id="unit-f" tabindex="-1">°F</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Location Info Header -->
+        <div class="location-header">
+            <h2 class="city-name" id="display-city">
+                <i data-lucide="map-pin"></i>
+                <span id="city-text">Loading...</span>
+            </h2>
+            <div class="date-subtitle" id="current-time-sub">Local Time: --:--</div>
+        </div>
+
+        <!-- Main Forecast Container -->
+        <main>
+            <!-- Error State Alert Container -->
+            <div class="error-container" id="error-container" role="alert">
+                <i data-lucide="alert-triangle" class="error-icon"></i>
+                <h3 class="error-title" id="error-title">Location Not Found</h3>
+                <p class="error-msg" id="error-msg">We couldn't retrieve weather data for this location. Please verify the city spelling and check your network connection.</p>
+            </div>
+
+            <!-- Loading Skeleton Grid -->
+            <div class="skeleton-container" id="skeleton-container" aria-live="polite">
+                <!-- Skeleton Card 1 -->
+                <div class="skeleton-card">
+                    <div class="skeleton-element skeleton-tag"></div>
+                    <div class="skeleton-element skeleton-date"></div>
+                    <div class="skeleton-element skeleton-icon"></div>
+                    <div class="skeleton-element skeleton-condition"></div>
+                    <div class="skeleton-element skeleton-temps"></div>
+                    <div class="skeleton-element skeleton-metrics"></div>
+                </div>
+                <!-- Skeleton Card 2 -->
+                <div class="skeleton-card">
+                    <div class="skeleton-element skeleton-tag"></div>
+                    <div class="skeleton-element skeleton-date"></div>
+                    <div class="skeleton-element skeleton-icon"></div>
+                    <div class="skeleton-element skeleton-condition"></div>
+                    <div class="skeleton-element skeleton-temps"></div>
+                    <div class="skeleton-element skeleton-metrics"></div>
+                </div>
+                <!-- Skeleton Card 3 -->
+                <div class="skeleton-card">
+                    <div class="skeleton-element skeleton-tag"></div>
+                    <div class="skeleton-element skeleton-date"></div>
+                    <div class="skeleton-element skeleton-icon"></div>
+                    <div class="skeleton-element skeleton-condition"></div>
+                    <div class="skeleton-element skeleton-temps"></div>
+                    <div class="skeleton-element skeleton-metrics"></div>
+                </div>
+            </div>
+
+            <!-- Real Weather Cards Grid -->
+            <div class="forecast-grid" id="forecast-grid">
+                <!-- Weather Cards will be dynamically injected here via JavaScript -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <span>Designed with</span>
+            <i data-lucide="heart" style="color: #ff6b6b; fill: #ff6b6b; width: 14px; height: 14px;"></i>
+            <span>using <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo API</a></span>
+        </footer>
+
+    </div>
+
+    <!-- Spinner Loading Overlay (Full App Overlay) -->
+    <div class="loading-overlay" id="loading-overlay" aria-hidden="true">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
